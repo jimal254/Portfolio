@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jimmy Maina (Data Analytics and BI Architecture)</title>
+  <meta name="description" content="Jimmy Maina: Data Analyst and BI Consultant building Power BI models, automated SQL pipelines, and executive reporting.">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Editorial and Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (Prototyping CDN: compile via Tailwind CLI/PostCSS for production builds) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#000000',
+            obsidianSurface: '#08080A',
+            obsidianCard: '#101013',
+            hairline: 'rgba(255, 255, 255, 0.14)',
+            cyanTelemetry: '#00E5FF',
+            emeraldTelemetry: '#10B981',
+            cobaltTelemetry: '#3B82F6',
+            violetTelemetry: '#8B5CF6',
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          transitionTimingFunction: {
+            editorial: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      overflow-x: hidden;
+      background-color: #000000;
+      letter-spacing: -0.02em;
+    }
+
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: #000000; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.35); }
+
+    /* Architectural hairline reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s var(--ease-editorial), transform 0.85s var(--ease-editorial);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Editorial link underline */
+    .editorial-link { position: relative; display: inline-block; }
+    .editorial-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1px;
+      background-color: #FFFFFF;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.45s var(--ease-editorial);
+    }
+    .editorial-link:hover::after,
+    .editorial-link:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Accordion Case Drawer */
+    .case-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.5s var(--ease-editorial);
+    }
+    .case-row.open .case-drawer { grid-template-rows: 1fr; }
+    .case-inner { overflow: hidden; }
+    .case-icon { display: inline-block; transition: transform 0.35s var(--ease-editorial); }
+    .case-row.open .case-icon { transform: rotate(45deg); }
+
+    /* Precision Range Sliders */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.22);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 2px solid #000000;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.55);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      background: #00E5FF;
+    }
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 2px solid #000000;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.55);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    input[type="range"].studio-slider::-moz-range-thumb:hover {
+      transform: scale(1.2);
+      background: #00E5FF;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .case-drawer,
+      .case-icon,
+      .editorial-link::after,
+      input[type="range"].studio-slider::-webkit-slider-thumb,
+      input[type="range"].studio-slider::-moz-range-thumb {
+        transition: none;
+      }
+      .animate-pulse {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white selection:bg-white selection:text-black">
+
+  <!-- ===================================================================== -->
+  <!-- FULL-BLEED HERO                                                       -->
+  <!-- ===================================================================== -->
+  <section class="relative w-full min-h-[700px] h-screen overflow-hidden border-b border-hairline flex flex-col justify-between">
+
+    <!-- Background Visual and Optional Self-Hosted Loop -->
+    <div class="absolute inset-0 z-0 bg-obsidian">
+      <img
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=85"
+        alt="Architectural glass facade representing structured systems and clarity"
+        class="w-full h-full object-cover object-center opacity-45 scale-[1.01]"
+      >
+      <video
+        id="hero-video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=85"
+        class="hidden w-full h-full object-cover object-center opacity-55 scale-[1.01]"
+      >
+        <!-- Set data-src to a self-hosted MP4 URL to enable the motion toggle button -->
+        <source data-src="" type="video/mp4">
+      </video>
+
+      <!-- Architectural Vignette and Contrast Gradients -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/45 to-black"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/25 to-black/50"></div>
+    </div>
+
+    <!-- Top Architectural Header -->
+    <header class="relative z-30 w-full border-b border-hairline bg-black/50 backdrop-blur-md">
+      <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 h-20 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3.5 group">
+          <span class="w-7 h-7 bg-white text-black font-mono text-xs font-semibold flex items-center justify-center tracking-tighter">JM</span>
+          <span class="text-sm font-medium tracking-tight text-white">Jimmy Maina</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-10 font-mono text-xs text-zinc-300">
+          <a href="#work" class="editorial-link hover:text-white transition-colors">Selected Work</a>
+          <a href="#studio" class="editorial-link hover:text-white transition-colors">Power BI Studio</a>
+          <a href="#roi" class="editorial-link hover:text-white transition-colors">Capacity Model</a>
+          <a href="#contact" class="editorial-link hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            id="video-toggle"
+            aria-pressed="false"
+            class="hidden items-center gap-2 px-3.5 py-2 border border-hairline bg-black/50 backdrop-blur-md font-mono text-[10px] uppercase tracking-widest text-zinc-300 hover:border-white hover:text-white transition-colors cursor-pointer"
+          >
+            <span id="video-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+            <span id="video-label">Play Motion</span>
+          </button>
+
+          <a href="#contact" class="hidden sm:inline-flex px-4 py-2 bg-white text-black font-mono text-xs font-semibold hover:bg-cyanTelemetry transition-colors">
+            Initiate Brief ↗
+          </a>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-nav-drawer"
+            aria-label="Toggle navigation menu"
+            class="md:hidden inline-flex items-center justify-center w-10 h-10 border border-hairline bg-black/60 text-white hover:border-white transition-colors cursor-pointer"
+          >
+            <span id="mobile-menu-icon" class="font-mono text-sm">☰</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-hairline bg-black/95 px-6 py-5">
+        <nav aria-label="Mobile" class="flex flex-col space-y-4 font-mono text-xs text-zinc-200">
+          <a href="#work" class="mobile-nav-link py-1 hover:text-cyanTelemetry transition-colors">Selected Work</a>
+          <a href="#studio" class="mobile-nav-link py-1 hover:text-cyanTelemetry transition-colors">Power BI Studio</a>
+          <a href="#roi" class="mobile-nav-link py-1 hover:text-cyanTelemetry transition-colors">Capacity Model</a>
+          <a href="#contact" class="mobile-nav-link py-1 text-cyanTelemetry font-semibold">Contact and Brief ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Bottom-Left Editorial Monumental Headline -->
+    <div class="relative z-20 max-w-[1440px] w-full mx-auto px-6 sm:px-12 lg:px-16 pb-12 sm:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2.5 mb-5 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-300">
+            <span class="w-2 h-2 rounded-full bg-emeraldTelemetry"></span>
+            <span>Data Analytics and Business Intelligence Architecture</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-[5.25rem] font-light tracking-tight text-white leading-[0.98]">
+            Building Clarity <br>
+            <span class="font-medium text-zinc-200">From Complex Data.</span>
+          </h1>
+        </div>
+
+        <div class="lg:col-span-4 lg:pb-2 flex flex-col justify-between space-y-6 border-t lg:border-t-0 lg:border-l border-hairline pt-6 lg:pt-0 lg:pl-8">
+          <p class="text-sm sm:text-base font-light text-zinc-300 leading-relaxed">
+            Practical analytics engineering using Power BI, SQL, and Python to turn raw operational tables into clear, auditable executive reporting.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-5 font-mono text-xs">
+            <a href="#studio" class="text-white border-b border-white pb-1 hover:text-cyanTelemetry hover:border-cyanTelemetry transition-colors">
+              Explore Sample Studio ↓
+            </a>
+            <a href="https://github.com/JIMAL254" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-white transition-colors">
+              GitHub ↗
+            </a>
+            <a href="https://linkedin.com/in/jimmymaina" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-white transition-colors">
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CAPABILITY STRIP                                                      -->
+  <!-- ===================================================================== -->
+  <section class="border-b border-hairline bg-obsidian">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8 font-mono text-xs">
+      <div>
+        <span class="block text-[10px] uppercase tracking-widest text-zinc-500 mb-1.5">Semantic Modeling</span>
+        <span class="text-white font-medium">Star-Schema and DAX</span>
+      </div>
+      <div>
+        <span class="block text-[10px] uppercase tracking-widest text-zinc-500 mb-1.5">Data Pipelines</span>
+        <span class="text-white font-medium">T-SQL and Automated ETL</span>
+      </div>
+      <div>
+        <span class="block text-[10px] uppercase tracking-widest text-zinc-500 mb-1.5">Analysis and Scripting</span>
+        <span class="text-white font-medium">Python and SQL Workflows</span>
+      </div>
+      <div>
+        <span class="block text-[10px] uppercase tracking-widest text-zinc-500 mb-1.5">Executive Reporting</span>
+        <span class="text-white font-medium">Power BI and Tableau</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE POWER BI SAMPLE STUDIO                                    -->
+  <!-- ===================================================================== -->
+  <section id="studio" class="py-24 sm:py-32 border-b border-hairline bg-obsidianSurface">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16">
+
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyanTelemetry block mb-3">Interactive Walkthrough (Sample Data)</span>
+          <h2 class="text-3xl sm:text-5xl font-light tracking-tight text-white">Power BI Layout Studio</h2>
+        </div>
+        <p class="text-sm text-zinc-400 max-w-md leading-relaxed">
+          Illustrative sample datasets demonstrating report structure, seasonal curves, variance readouts, and regional slice behavior.
+        </p>
+      </div>
+
+      <!-- Model Selector Tabs -->
+      <div role="tablist" aria-label="Sample Reporting Models" class="reveal flex flex-wrap gap-2.5 mb-6 font-mono text-xs">
+        <button
+          type="button"
+          id="tab-TRAVEL"
+          role="tab"
+          aria-selected="true"
+          aria-controls="studio-panel"
+          tabindex="0"
+          data-model="TRAVEL"
+          class="model-tab active px-5 py-3 bg-white text-black font-semibold transition-colors cursor-pointer"
+        >
+          Travel and Booking Operations
+        </button>
+        <button
+          type="button"
+          id="tab-RESEARCH"
+          role="tab"
+          aria-selected="false"
+          aria-controls="studio-panel"
+          tabindex="-1"
+          data-model="RESEARCH"
+          class="model-tab px-5 py-3 bg-obsidianCard text-zinc-400 border border-hairline hover:border-white hover:text-white transition-colors cursor-pointer"
+        >
+          Program and Indicator Tracking
+        </button>
+        <button
+          type="button"
+          id="tab-FINANCE"
+          role="tab"
+          aria-selected="false"
+          aria-controls="studio-panel"
+          tabindex="-1"
+          data-model="FINANCE"
+          class="model-tab px-5 py-3 bg-obsidianCard text-zinc-400 border border-hairline hover:border-white hover:text-white transition-colors cursor-pointer"
+        >
+          Budget and Variance Reporting
+        </button>
+      </div>
+
+      <!-- Studio Frame -->
+      <div id="studio-panel" role="tabpanel" aria-labelledby="tab-TRAVEL" class="reveal bg-obsidian border border-hairline overflow-hidden">
+
+        <!-- Top Report Bar and Slicers -->
+        <div class="px-6 sm:px-8 py-4 bg-obsidianCard border-b border-hairline flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+            <span class="w-2 h-2 rounded-full bg-cyanTelemetry"></span>
+            <span id="model-filename" class="font-medium text-white">Travel_Operations_Sample_v1.pbix</span>
+            <span class="px-2 py-0.5 bg-white/[0.06] text-zinc-300 text-[10px]">SAMPLE DATA</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]" role="group" aria-label="Operating Region">
+            <button type="button" data-region="GLOBAL" class="region-btn px-3 py-1.5 bg-white text-black font-semibold cursor-pointer">All Regions</button>
+            <button type="button" data-region="EAST_AFRICA" class="region-btn px-3 py-1.5 bg-white/[0.05] text-zinc-400 hover:text-white cursor-pointer">East Africa</button>
+            <button type="button" data-region="EUROPE" class="region-btn px-3 py-1.5 bg-white/[0.05] text-zinc-400 hover:text-white cursor-pointer">Europe</button>
+            <button type="button" data-region="NORTH_AMERICA" class="region-btn px-3 py-1.5 bg-white/[0.05] text-zinc-400 hover:text-white cursor-pointer">North America</button>
+          </div>
+        </div>
+
+        <!-- 4 Reconciled Sample KPIs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+          <div class="p-6 sm:p-8">
+            <span id="kpi1-lbl" class="font-mono text-[10px] uppercase tracking-widest text-zinc-500 block mb-2">Sample Gross Bookings</span>
+            <div id="kpi1-val" class="text-3xl font-medium tracking-tight text-white mb-2">$27.6M</div>
+            <span id="kpi1-sub" class="inline-block font-mono text-[11px] text-emeraldTelemetry bg-emeraldTelemetry/10 px-2 py-0.5">+15.0% vs $24.0M sample base</span>
+          </div>
+          <div class="p-6 sm:p-8">
+            <span id="kpi2-lbl" class="font-mono text-[10px] uppercase tracking-widest text-zinc-500 block mb-2">Sample Fulfilled Rate</span>
+            <div id="kpi2-val" class="text-3xl font-medium tracking-tight text-white mb-2">84.0%</div>
+            <span id="kpi2-sub" class="inline-block font-mono text-[11px] text-cyanTelemetry bg-cyanTelemetry/10 px-2 py-0.5">+4.0 pts vs 80.0% sample base</span>
+          </div>
+          <div class="p-6 sm:p-8">
+            <span id="kpi3-lbl" class="font-mono text-[10px] uppercase tracking-widest text-zinc-500 block mb-2">Sample Avg Booking Value</span>
+            <div id="kpi3-val" class="text-3xl font-medium tracking-tight text-white mb-2">$1,150</div>
+            <span id="kpi3-sub" class="inline-block font-mono text-[11px] text-cobaltTelemetry bg-cobaltTelemetry/10 px-2 py-0.5">+4.5% vs $1,100 sample base</span>
+          </div>
+          <div class="p-6 sm:p-8">
+            <span id="kpi4-lbl" class="font-mono text-[10px] uppercase tracking-widest text-zinc-500 block mb-2">Sample Visual Load Time</span>
+            <div id="kpi4-val" class="text-3xl font-medium tracking-tight text-white mb-2">0.42s</div>
+            <span id="kpi4-sub" class="inline-block font-mono text-[11px] text-violetTelemetry bg-violetTelemetry/10 px-2 py-0.5">-50% vs 0.84s sample base</span>
+          </div>
+        </div>
+
+        <!-- Spline Chart and Segment Attribution -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-hairline">
+          <div class="lg:col-span-8 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-hairline relative">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <h3 id="chart-title" class="text-sm font-medium text-white">Monthly Sample Gross Bookings vs. Baseline ($M)</h3>
+                <p class="font-mono text-[11px] text-zinc-500 mt-0.5">Hover or focus nodes to inspect monthly sample variance</p>
+              </div>
+              <div class="flex items-center gap-5 font-mono text-[11px]">
+                <span class="flex items-center gap-2 text-white">
+                  <span id="legend-dot" class="w-2 h-2 rounded-full bg-cyanTelemetry"></span> Current Sample
+                </span>
+                <span class="flex items-center gap-2 text-zinc-500">
+                  <span class="w-2 h-2 rounded-full bg-zinc-600"></span> Sample Baseline
+                </span>
+              </div>
+            </div>
+
+            <div id="chart-container" class="relative w-full aspect-[16/5]">
+              <div
+                id="chart-tooltip"
+                role="tooltip"
+                class="absolute pointer-events-none opacity-0 transition-opacity duration-150 bg-black border border-white/25 p-3 font-mono text-xs z-30 -translate-x-1/2 -translate-y-full min-w-[185px]"
+              ></div>
+
+              <svg id="pbi-svg" class="w-full h-full overflow-visible" viewBox="0 0 640 200" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="gradArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop id="grad-stop-top" offset="0%" stop-color="#00E5FF" stop-opacity="0.22"/>
+                    <stop id="grad-stop-bot" offset="100%" stop-color="#00E5FF" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+
+                <line x1="0" y1="24" x2="640" y2="24" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <line x1="0" y1="74" x2="640" y2="74" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <line x1="0" y1="124" x2="640" y2="124" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                <line x1="0" y1="176" x2="640" y2="176" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+
+                <path id="svg-area" fill="url(#gradArea)" d=""/>
+                <path id="svg-base" fill="none" stroke="#52525B" stroke-width="1.5" stroke-dasharray="4 4" d=""/>
+                <path id="svg-main" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" d=""/>
+
+                <g id="svg-nodes"></g>
+              </svg>
+            </div>
+
+            <!-- Responsive HTML Month Labels (every 2nd label on <640px) -->
+            <div id="html-chart-labels" class="mt-2 grid grid-cols-12 font-mono text-[10px] text-zinc-500 text-center"></div>
+          </div>
+
+          <div class="lg:col-span-4 p-6 sm:p-8 bg-obsidianCard/40 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs mb-6">
+                <span id="breakdown-title" class="font-medium text-white uppercase tracking-wider">Sample Channel Mix</span>
+                <span class="text-zinc-500">SHARE</span>
+              </div>
+              <div id="breakdown-list" class="space-y-5 mb-8"></div>
+            </div>
+            <div class="p-4 bg-white/[0.03] border border-hairline">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500 block mb-1">Modeling Pattern</span>
+              <p id="engine-note" class="text-xs text-zinc-300 leading-relaxed">
+                Dimension tables for date, route, and channel connect to a central fact table to keep DAX measures consistent across pages.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="p-6 sm:p-8 bg-obsidianCard">
+          <div id="insights-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SELECTED CASE WORK (ACCESSIBLE ACCORDION)                              -->
+  <!-- ===================================================================== -->
+  <section id="work" class="py-24 sm:py-32 border-b border-hairline bg-obsidian">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-zinc-500 block mb-3">Work Examples</span>
+          <h2 class="text-3xl sm:text-5xl font-light tracking-tight text-white">Selected Case Index</h2>
+        </div>
+        <p class="text-sm text-zinc-400 max-w-sm">
+          Expand any item to review technical scope and reporting outcomes.
+        </p>
+      </div>
+
+      <div class="reveal divide-y divide-hairline border-y border-hairline">
+
+        <div class="case-row group">
+          <button type="button" aria-expanded="false" class="case-trigger w-full py-8 flex items-center justify-between gap-6 text-left cursor-pointer">
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-12">
+              <span class="font-mono text-xs text-zinc-500 uppercase tracking-widest w-44 shrink-0">Travel Analytics</span>
+              <h3 class="text-xl sm:text-2xl font-light text-white group-hover:text-cyanTelemetry transition-colors">
+                Executive Performance and Booking Dashboards
+              </h3>
+            </div>
+            <div class="flex items-center gap-6 font-mono text-xs text-zinc-400 shrink-0">
+              <span class="w-8 h-8 border border-hairline flex items-center justify-center text-white group-hover:border-white transition-colors">
+                <span class="case-icon text-base font-light">+</span>
+              </span>
+            </div>
+          </button>
+          <div class="case-drawer">
+            <div class="case-inner pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 text-sm text-zinc-300">
+              <div class="lg:col-span-8 space-y-4">
+                <p class="leading-relaxed">
+                  Demonstrates structured Power BI reporting views and SQL queries designed to track key operational indicators and support routine leadership reviews.
+                </p>
+                <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                  <span class="px-2.5 py-1 bg-white/[0.05] text-zinc-300">Power BI</span>
+                  <span class="px-2.5 py-1 bg-white/[0.05] text-zinc-300">SQL</span>
+                  <span class="px-2.5 py-1 bg-white/[0.05] text-zinc-300">KPI Reporting</span>
+                </div>
+              </div>
+              <div class="lg:col-span-4 bg-obsidianCard p-6 border border-hairline font-mono text-xs">
+                <div class="text-cyanTelemetry font-semibold mb-1.5">Outcome</div>
+                <div class="text-zinc-200 leading-relaxed">Consolidates recurring operational metrics into one shared view instead of separate spreadsheets.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-row group">
+          <button type="button" aria-expanded="false" class="case-trigger w-full py-8 flex items-center justify-between gap-6 text-left cursor-pointer">
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-12">
+              <span class="font-mono text-xs text-zinc-500 uppercase tracking-widest w-44 shrink-0">Data Automation</span>
+              <h3 class="text-xl sm:text-2xl font-light text-white group-hover:text-cyanTelemetry transition-colors">
+                Automated Reporting and Commentary Pipelines
+              </h3>
+            </div>
+            <div class="flex items-center gap-6 font-mono text-xs text-zinc-400 shrink-0">
+              <span class="w-8 h-8 border border-hairline flex items-center justify-center text-white group-hover:border-white transition-colors">
+                <span class="case-icon text-base font-light">+</span>
+              </span>
+            </div>
+          </button>
+          <div class="case-drawer">
+            <div class="case-inner pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 text-sm text-zinc-300">
+              <div class="lg:col-span-8 space-y-4">
+                <p class="leading-relaxed">
+                  Demonstrates Python, SQL, and structured templates used to standardize recurring data cleaning, variance summaries, and report generation.
+                </p>
+                <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                  <span class="px-2.5 py-1 bg-white/[0.05] text-zinc-300">Python</span>
+                  <span class="px-2.5 py-1 bg-white/[0.05] text-zinc-300">T-SQL</span>
+                  <span class="px-2.5 py-1 bg-white/[0.05] text-zinc-300">Variance Reports</span>
+                </div>
+              </div>
+              <div class="lg:col-span-4 bg-obsidianCard p-6 border border-hairline font-mono text-xs">
+                <div class="text-emeraldTelemetry font-semibold mb-1.5">Outcome</div>
+                <div class="text-zinc-200 leading-relaxed">Standardizes recurring variance formatting and reduces manual copy-paste steps.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-row group">
+          <button type="button" aria-expanded="false" class="case-trigger w-full py-8 flex items-center justify-between gap-6 text-left cursor-pointer">
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-12">
+              <span class="font-mono text-xs text-zinc-500 uppercase tracking-widest w-44 shrink-0">Research and Mapping</span>
+              <h3 class="text-xl sm:text-2xl font-light text-white group-hover:text-cyanTelemetry transition-colors">
+                Stakeholder Mapping and Analytical Synthesis
+              </h3>
+            </div>
+            <div class="flex items-center gap-6 font-mono text-xs text-zinc-400 shrink-0">
+              <span class="w-8 h-8 border border-hairline flex items-center justify-center text-white group-hover:border-white transition-colors">
+                <span class="case-icon text-base font-light">+</span>
+              </span>
+            </div>
+          </button>
+          <div class="case-drawer">
+            <div class="case-inner pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 text-sm text-zinc-300">
+              <div class="lg:col-span-8 space-y-4">
+                <p class="leading-relaxed">
+                  Demonstrates structuring quantitative and qualitative inputs into clear analytical summaries and stakeholder maps for program evaluation.
+                </p>
+                <div class="flex flex-wrap gap-2 font-mono text-[11px]">
+                  <span class="px-2.5 py-1 bg-white/[0.05] text-zinc-300">Data Analysis</span>
+                  <span class="px-2.5 py-1 bg-white/[0.05] text-zinc-300">Stakeholder Mapping</span>
+                  <span class="px-2.5 py-1 bg-white/[0.05] text-zinc-300">Reporting</span>
+                </div>
+              </div>
+              <div class="lg:col-span-4 bg-obsidianCard p-6 border border-hairline font-mono text-xs">
+                <div class="text-violetTelemetry font-semibold mb-1.5">Outcome</div>
+                <div class="text-zinc-200 leading-relaxed">Organizes multi-source program notes into traceable decision briefs.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ILLUSTRATIVE REPORTING TIME AND CAPACITY CALCULATOR                -->
+  <!-- ===================================================================== -->
+  <section id="roi" class="py-24 sm:py-32 border-b border-hairline bg-obsidianSurface">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16">
+      <div class="reveal max-w-2xl mb-14">
+        <span class="font-mono text-xs uppercase tracking-widest text-emeraldTelemetry block mb-3">Illustrative Capacity Model</span>
+        <h2 class="text-3xl sm:text-5xl font-light tracking-tight text-white mb-3">Reporting Time Estimator</h2>
+        <p class="text-sm text-zinc-400">
+          Illustrative arithmetic only: estimates analyst hours reclaimed by automating repetitive manual spreadsheet preparation. It does not model revenue lift.
+        </p>
+      </div>
+
+      <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div class="lg:col-span-5 bg-obsidian border border-hairline p-8 flex flex-col justify-between">
+          <div class="space-y-8">
+            <div>
+              <div class="flex justify-between items-baseline mb-2.5">
+                <label for="slider-team" class="text-xs font-medium text-white">Analysts / Reporting Staff</label>
+                <span id="val-team" class="font-mono text-sm font-semibold text-emeraldTelemetry">10 Staff</span>
+              </div>
+              <input type="range" id="slider-team" class="studio-slider" min="1" max="50" step="1" value="10">
+            </div>
+
+            <div>
+              <div class="flex justify-between items-baseline mb-2.5">
+                <label for="slider-hours" class="text-xs font-medium text-white">Manual Prep Hours Saved / Week</label>
+                <span id="val-hours" class="font-mono text-sm font-semibold text-cyanTelemetry">6 hrs</span>
+              </div>
+              <input type="range" id="slider-hours" class="studio-slider" min="1" max="25" step="1" value="6">
+            </div>
+
+            <div>
+              <div class="flex justify-between items-baseline mb-2.5">
+                <label for="slider-rate" class="text-xs font-medium text-white">Illustrative Blended Cost / Hour</label>
+                <span id="val-rate" class="font-mono text-sm font-semibold text-cobaltTelemetry">$45</span>
+              </div>
+              <input type="range" id="slider-rate" class="studio-slider" min="15" max="150" step="5" value="45">
+            </div>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-hairline font-mono text-[11px] text-zinc-500">
+            ILLUSTRATIVE FORMULA: Staff x Saved Hours/Wk x 48 Wks (x Illustrative Rate)
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-obsidian border border-hairline p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+              <span class="font-mono text-xs uppercase tracking-widest text-zinc-400">Illustrative 48-Week Output</span>
+              <span id="cap-total-pill" class="font-mono text-xs font-semibold px-3.5 py-1.5 bg-white text-black">
+                Illustrative Capacity Value: $129,600
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+              <div class="p-5 bg-obsidianCard border border-hairline">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block mb-1">Hours Reclaimed</span>
+                <div id="out-hours" class="text-2xl font-semibold text-cyanTelemetry">2,880 hrs</div>
+              </div>
+              <div class="p-5 bg-obsidianCard border border-hairline">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block mb-1">Workdays Equivalent</span>
+                <div id="out-days" class="text-2xl font-semibold text-emeraldTelemetry">360 days</div>
+              </div>
+              <div class="p-5 bg-obsidianCard border border-hairline">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block mb-1">Illustrative Value</span>
+                <div id="out-value" class="text-2xl font-semibold text-cobaltTelemetry">$129,600</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="font-mono text-[11px] text-zinc-500 leading-relaxed">
+            Illustrative estimate only. Actual time saved depends on data source complexity, SQL tuning, and adoption.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CONTACT SECTION AND FOOTER                                            -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="py-24 sm:py-32 border-b border-hairline bg-obsidian">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16">
+      <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-6">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyanTelemetry block mb-4">Contact</span>
+          <h2 class="text-3xl sm:text-5xl font-light tracking-tight text-white mb-6">
+            Discuss a reporting or analytics project.
+          </h2>
+          <p class="text-sm text-zinc-400 max-w-md leading-relaxed mb-8">
+            Reach out for Power BI dashboard development, SQL query and model structuring, or Python reporting automation.
+          </p>
+          <div class="flex flex-wrap items-center gap-6 font-mono text-xs">
+            <a href="https://github.com/JIMAL254" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-white text-black font-semibold hover:bg-cyanTelemetry transition-colors">
+              GitHub Profile ↗
+            </a>
+            <a href="https://linkedin.com/in/jimmymaina" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-white transition-colors">
+              LinkedIn Profile ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <!-- Configure data-contact-email with a verified inbox address and/or data-endpoint with a Formspree/Web3Forms URL -->
+          <form
+            id="brief-form"
+            data-contact-email=""
+            data-endpoint=""
+            class="bg-obsidianCard border border-hairline p-8 space-y-5"
+          >
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="brief-name" class="block font-mono text-[10px] uppercase tracking-widest text-zinc-400 mb-2">Name</label>
+                <input
+                  id="brief-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Your name"
+                  class="w-full px-4 py-2.5 bg-obsidian border border-hairline text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-cyanTelemetry"
+                >
+              </div>
+              <div>
+                <label for="brief-email" class="block font-mono text-[10px] uppercase tracking-widest text-zinc-400 mb-2">Email</label>
+                <input
+                  id="brief-email"
+                  name="email"
+                  type="email"
+                  required
+                  pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+                  placeholder="you@example.com"
+                  class="w-full px-4 py-2.5 bg-obsidian border border-hairline text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-cyanTelemetry"
+                >
+              </div>
+            </div>
+            <div>
+              <label for="brief-scope" class="block font-mono text-[10px] uppercase tracking-widest text-zinc-400 mb-2">Project Scope</label>
+              <textarea
+                id="brief-scope"
+                name="scope"
+                rows="3"
+                required
+                placeholder="Describe your data sources, reporting goals, or timeline..."
+                class="w-full px-4 py-2.5 bg-obsidian border border-hairline text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-cyanTelemetry"
+              ></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <button type="submit" class="px-5 py-2.5 bg-white text-black font-mono text-xs font-semibold hover:bg-cyanTelemetry transition-colors cursor-pointer">
+                Prepare Brief
+              </button>
+              <span id="brief-status" role="status" class="font-mono text-xs text-zinc-300"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-8 bg-obsidian">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-16 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-zinc-500">
+      <span>© 2026 Jimmy Maina</span>
+      <span>Power BI · SQL · Python</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const MODELS = {
+        TRAVEL: {
+          filename: 'Travel_Operations_Sample_v1.pbix',
+          accent: '#00E5FF',
+          chartTitle: 'Monthly Sample Gross Bookings vs. Baseline ($M)',
+          breakdownTitle: 'Sample Channel Mix',
+          note: 'Sample star-schema model linking booking facts to date and channel dimensions for consistent period-over-period measures.',
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          base: [1.6, 1.7, 1.9, 2.0, 2.1, 2.2, 2.3, 2.2, 2.0, 1.9, 1.9, 2.2],
+          opt: [1.6, 1.7, 1.9, 2.0, 2.1, 2.2, 2.3, 2.2, 2.0, 1.9, 1.9, 2.2].map(
+            (v) => +(v * 1.15).toFixed(3)
+          ),
+          unitPrefix: '$',
+          unitSuffix: 'M',
+          varSuffix: 'M',
+          breakdown: [
+            { label: 'Direct Bookings', share: 50, color: '#00E5FF' },
+            { label: 'Partner Channels', share: 35, color: '#10B981' },
+            { label: 'Add-on Services', share: 15, color: '#3B82F6' }
+          ],
+          insights: [
+            { tag: 'SEASONAL PROFILE', text: 'Synthetic monthly series illustrates mid-year travel peaks relative to a $24.0M baseline.' },
+            { tag: 'MODEL STRUCTURE', text: 'Separate date and channel lookup tables prevent many-to-many filter ambiguity.' },
+            { tag: 'REFRESH CHECK', text: 'Scheduled refreshes validate row counts before publishing updated report pages.' }
+          ],
+          regions: {
+            GLOBAL:        { k1: '$27.6M', s1: '+15.0% vs $24.0M sample base', k2: '84.0%', s2: '+4.0 pts vs 80.0% sample base', k3: '$1,150', s3: '+4.5% vs $1,100 sample base', k4: '0.42s', s4: '-50% vs 0.84s sample base', mult: 1.0 },
+            EAST_AFRICA:   { k1: '$11.0M', s1: '+15.0% vs $9.6M sample base',  k2: '85.0%', s2: '+4.0 pts vs 81.0% sample base', k3: '$1,100', s3: '+4.8% vs $1,050 sample base', k4: '0.38s', s4: 'Filtered slice sample',       mult: 0.40 },
+            EUROPE:        { k1: '$9.7M',  s1: '+15.0% vs $8.4M sample base',  k2: '83.5%', s2: '+3.5 pts vs 80.0% sample base', k3: '$1,210', s3: '+4.3% vs $1,160 sample base', k4: '0.45s', s4: 'Filtered slice sample',       mult: 0.35 },
+            NORTH_AMERICA: { k1: '$6.9M',  s1: '+15.0% vs $6.0M sample base',  k2: '83.0%', s2: '+4.5 pts vs 78.5% sample base', k3: '$1,140', s3: '+4.6% vs $1,090 sample base', k4: '0.44s', s4: 'Filtered slice sample',       mult: 0.25 }
+          }
+        },
+        RESEARCH: {
+          filename: 'Program_Indicators_Sample_v1.pbix',
+          accent: '#10B981',
+          chartTitle: 'Monthly Sample Milestone Completion Rate (%)',
+          breakdownTitle: 'Sample Workstream Share',
+          note: 'Sample tracking model aligning quarterly milestones, stakeholder inputs, and reporting deliverables.',
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          base: [70, 70, 72, 72, 74, 74, 75, 75, 76, 76, 78, 78],
+          opt: [76, 77, 79, 80, 82, 82, 84, 85, 86, 87, 88, 89],
+          unitPrefix: '',
+          unitSuffix: '%',
+          varSuffix: ' pts',
+          breakdown: [
+            { label: 'Data Collection', share: 45, color: '#10B981' },
+            { label: 'Stakeholder Review', share: 30, color: '#00E5FF' },
+            { label: 'Synthesis and Briefs', share: 25, color: '#8B5CF6' }
+          ],
+          insights: [
+            { tag: 'MILESTONE TREND', text: 'Synthetic completion series demonstrates steady progression across a 12-month cycle.' },
+            { tag: 'TRACEABILITY', text: 'Links summary indicator status back to underlying activity logs.' },
+            { tag: 'CONSISTENCY', text: 'Uses uniform definitions across all regional and thematic views.' }
+          ],
+          regions: {
+            GLOBAL:        { k1: '82.9%', s1: '+8.7 pts vs 74.2% sample base', k2: '96.0%', s2: 'Sample completeness check', k3: '12', s3: 'Sample active streams', k4: '0.28s', s4: 'Full view sample',      mult: 1.0 },
+            EAST_AFRICA:   { k1: '84.5%', s1: '+9.0 pts vs 75.5% sample base', k2: '97.0%', s2: 'Sample completeness check', k3: '5',  s3: 'Sample active streams', k4: '0.25s', s4: 'Filtered slice sample', mult: 1.02 },
+            EUROPE:        { k1: '82.0%', s1: '+8.5 pts vs 73.5% sample base', k2: '95.0%', s2: 'Sample completeness check', k3: '4',  s3: 'Sample active streams', k4: '0.30s', s4: 'Filtered slice sample', mult: 0.99 },
+            NORTH_AMERICA: { k1: '81.5%', s1: '+8.9 pts vs 72.6% sample base', k2: '95.5%', s2: 'Sample completeness check', k3: '3',  s3: 'Sample active streams', k4: '0.29s', s4: 'Filtered slice sample', mult: 0.98 }
+          }
+        },
+        FINANCE: {
+          filename: 'Budget_Variance_Sample_v1.pbix',
+          accent: '#8B5CF6',
+          chartTitle: 'Monthly Sample Budget Adherence (%)',
+          breakdownTitle: 'Sample Variance Categories',
+          note: 'Sample budget vs. actual model highlighting variance drivers and standardized reporting definitions.',
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          base: [88, 88, 89, 89, 90, 90, 90, 91, 91, 91, 92, 92],
+          opt: [92, 92, 93, 94, 94, 95, 95, 95, 96, 96, 96, 97],
+          unitPrefix: '',
+          unitSuffix: '%',
+          varSuffix: ' pts',
+          breakdown: [
+            { label: 'Operating Spend', share: 50, color: '#8B5CF6' },
+            { label: 'Software and Tools', share: 28, color: '#00E5FF' },
+            { label: 'External Services', share: 22, color: '#10B981' }
+          ],
+          insights: [
+            { tag: 'ADHERENCE SERIES', text: 'Synthetic adherence values compare monthly actuals against a 90.1% sample baseline.' },
+            { tag: 'VARIANCE CLARITY', text: 'Separates timing differences from permanent spend variances in commentary.' },
+            { tag: 'AUDITABILITY', text: 'Keeps calculation rules transparent in documented DAX measures.' }
+          ],
+          regions: {
+            GLOBAL:        { k1: '94.6%', s1: '+4.5 pts vs 90.1% sample base', k2: '99.5%', s2: 'Sample ledger tie-out', k3: '3.0d', s3: '-1.0d vs 4.0d sample base', k4: '0.34s', s4: 'Full view sample',      mult: 1.0 },
+            EAST_AFRICA:   { k1: '95.0%', s1: '+4.5 pts vs 90.5% sample base', k2: '99.6%', s2: 'Sample ledger tie-out', k3: '2.8d', s3: '-1.1d vs 3.9d sample base', k4: '0.31s', s4: 'Filtered slice sample', mult: 1.004 },
+            EUROPE:        { k1: '94.4%', s1: '+4.3 pts vs 90.1% sample base', k2: '99.4%', s2: 'Sample ledger tie-out', k3: '3.1d', s3: '-0.9d vs 4.0d sample base', k4: '0.36s', s4: 'Filtered slice sample', mult: 0.99 },
+            NORTH_AMERICA: { k1: '94.3%', s1: '+4.3 pts vs 90.0% sample base', k2: '99.5%', s2: 'Sample ledger tie-out', k3: '3.1d', s3: '-1.0d vs 4.1d sample base', k4: '0.35s', s4: 'Filtered slice sample', mult: 0.99 }
+          }
+        }
+      };
+
+      let activeModelKey = 'TRAVEL';
+      let activeRegionKey = 'GLOBAL';
+
+      function buildSmoothPath(points) {
+        if (!points.length) {
+          return '';
+        }
+        if (points.length === 1) {
+          return `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+        }
+
+        let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+        for (let i = 0; i < points.length - 1; i++) {
+          const p0 = points[i === 0 ? i : i - 1];
+          const p1 = points[i];
+          const p2 = points[i + 1];
+          const p3 = points[i + 2 < points.length ? i + 2 : i + 1];
+
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = p1.y + (p2.y - p0.y) / 6;
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+          d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+        }
+        return d;
+      }
+
+      function formatNumber(val) {
+        const absVal = Math.abs(val);
+        const isWhole = Math.abs(absVal - Math.round(absVal)) < 1e-6;
+        if (isWhole) {
+          return String(Math.round(absVal));
+        }
+        return absVal.toFixed(2).replace(/0$/, '');
+      }
+
+      function formatValue(val, model) {
+        const sign = val < 0 ? '-' : '';
+        return `${sign}${model.unitPrefix}${formatNumber(val)}${model.unitSuffix}`;
+      }
+
+      function formatVariance(diff, model) {
+        const sign = diff >= 0 ? '+' : '-';
+        const suffix = model.varSuffix ?? model.unitSuffix;
+        return `${sign}${model.unitPrefix}${formatNumber(diff)}${suffix}`;
+      }
+
+      function showTooltip(target, label, baseVal, optVal, model) {
+        const tooltip = document.getElementById('chart-tooltip');
+        const container = document.getElementById('chart-container');
+        if (!tooltip || !container || !(target instanceof Element)) {
+          return;
+        }
+
+        const diff = optVal - baseVal;
+
+        tooltip.innerHTML = `
+          <div class="text-white font-semibold mb-1.5">${label}</div>
+          <div class="flex justify-between gap-4 text-zinc-300">
+            <span>Current:</span>
+            <span class="text-white font-semibold">${formatValue(optVal, model)}</span>
+          </div>
+          <div class="flex justify-between gap-4 text-zinc-500">
+            <span>Baseline:</span>
+            <span>${formatValue(baseVal, model)}</span>
+          </div>
+          <div class="flex justify-between gap-4 mt-1 pt-1 border-t border-white/10" style="color:${model.accent}">
+            <span>Variance:</span>
+            <span>${formatVariance(diff, model)}</span>
+          </div>
+        `;
+
+        const containerRect = container.getBoundingClientRect();
+        const nodeRect = target.getBoundingClientRect();
+
+        const centerX = nodeRect.left + nodeRect.width / 2 - containerRect.left;
+        const topY = nodeRect.top - containerRect.top - 10;
+
+        const clampedX = Math.max(100, Math.min(containerRect.width - 100, centerX));
+        const clampedY = Math.max(76, topY);
+
+        tooltip.style.left = `${clampedX}px`;
+        tooltip.style.top = `${clampedY}px`;
+        tooltip.style.opacity = '1';
+      }
+
+      function hideTooltip() {
+        const tooltip = document.getElementById('chart-tooltip');
+        if (tooltip) {
+          tooltip.style.opacity = '0';
+        }
+      }
+
+      function renderStudio() {
+        const model = MODELS[activeModelKey];
+        const region = model.regions[activeRegionKey] || model.regions.GLOBAL;
+
+        const panel = document.getElementById('studio-panel');
+        if (panel) {
+          panel.setAttribute('aria-labelledby', `tab-${activeModelKey}`);
+        }
+
+        document.getElementById('model-filename').textContent = model.filename;
+        document.getElementById('chart-title').textContent = model.chartTitle;
+        document.getElementById('breakdown-title').textContent = model.breakdownTitle;
+        document.getElementById('engine-note').textContent = model.note;
+        document.getElementById('legend-dot').style.backgroundColor = model.accent;
+
+        const kpiLabels = {
+          TRAVEL:   ['Sample Gross Bookings', 'Sample Fulfilled Rate', 'Sample Avg Booking Value', 'Sample Visual Load Time'],
+          RESEARCH: ['Sample Completion Rate', 'Sample Check Rate', 'Sample Active Streams', 'Sample Visual Load Time'],
+          FINANCE:  ['Sample Budget Adherence', 'Sample Ledger Tie-Out', 'Sample Close Cycle', 'Sample Visual Load Time']
+        }[activeModelKey];
+
+        const kpiPairs = [
+          [kpiLabels[0], region.k1, region.s1],
+          [kpiLabels[1], region.k2, region.s2],
+          [kpiLabels[2], region.k3, region.s3],
+          [kpiLabels[3], region.k4, region.s4]
+        ];
+
+        kpiPairs.forEach(([lbl, val, sub], idx) => {
+          const n = idx + 1;
+          document.getElementById(`kpi${n}-lbl`).textContent = lbl;
+          document.getElementById(`kpi${n}-val`).textContent = val;
+          document.getElementById(`kpi${n}-sub`).textContent = sub;
+        });
+
+        const mult = region.mult ?? 1;
+        const baseSeries = model.base.map((v) => +(v * mult).toFixed(3));
+        const optSeries = model.opt.map((v) => +(v * mult).toFixed(3));
+
+        const allVals = [...baseSeries, ...optSeries];
+        const minV = Math.min(...allVals) * 0.92;
+        const maxV = Math.max(...allVals) * 1.05;
+        const spanV = maxV - minV || 1;
+
+        const viewBoxWidth = 640;
+        const count = model.labels.length;
+        const leftPad = viewBoxWidth / (count * 2);
+        const rightPad = viewBoxWidth - viewBoxWidth / (count * 2);
+        const topY = 22;
+        const botY = 176;
+
+        const toPoint = (val, i) => ({
+          x: leftPad + (i / Math.max(1, count - 1)) * (rightPad - leftPad),
+          y: botY - ((val - minV) / spanV) * (botY - topY)
+        });
+
+        const basePts = baseSeries.map(toPoint);
+        const optPts = optSeries.map(toPoint);
+
+        const basePath = buildSmoothPath(basePts);
+        const optPath = buildSmoothPath(optPts);
+        const areaPath = optPts.length
+          ? `${optPath} L ${optPts[optPts.length - 1].x.toFixed(1)} ${botY} L ${optPts[0].x.toFixed(1)} ${botY} Z`
+          : '';
+
+        document.getElementById('grad-stop-top').setAttribute('stop-color', model.accent);
+        document.getElementById('grad-stop-bot').setAttribute('stop-color', model.accent);
+        document.getElementById('svg-area').setAttribute('d', areaPath);
+        document.getElementById('svg-base').setAttribute('d', basePath);
+
+        const mainEl = document.getElementById('svg-main');
+        mainEl.setAttribute('stroke', model.accent);
+        mainEl.setAttribute('d', optPath);
+
+        const nodesGroup = document.getElementById('svg-nodes');
+        nodesGroup.innerHTML = '';
+
+        optPts.forEach((pt, i) => {
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', pt.x.toFixed(1));
+          circle.setAttribute('cy', pt.y.toFixed(1));
+          circle.setAttribute('r', '4.5');
+          circle.setAttribute('fill', '#000000');
+          circle.setAttribute('stroke', model.accent);
+          circle.setAttribute('stroke-width', '2');
+          circle.setAttribute('tabindex', '0');
+          circle.setAttribute('aria-label', `${model.labels[i]} data point`);
+          circle.style.cursor = 'pointer';
+
+          circle.addEventListener('mouseenter', () => {
+            circle.setAttribute('r', '6.5');
+            showTooltip(circle, model.labels[i], baseSeries[i], optSeries[i], model);
+          });
+          circle.addEventListener('mouseleave', () => {
+            circle.setAttribute('r', '4.5');
+            hideTooltip();
+          });
+          circle.addEventListener('focus', () => {
+            circle.setAttribute('r', '6.5');
+            showTooltip(circle, model.labels[i], baseSeries[i], optSeries[i], model);
+          });
+          circle.addEventListener('blur', () => {
+            circle.setAttribute('r', '4.5');
+            hideTooltip();
+          });
+
+          nodesGroup.appendChild(circle);
+        });
+
+        const labelsEl = document.getElementById('html-chart-labels');
+        if (labelsEl) {
+          labelsEl.innerHTML = model.labels.map((lbl, idx) => {
+            const mobileVisibility = idx % 2 === 0 ? 'inline' : 'hidden sm:inline';
+            return `<div><span class="${mobileVisibility}">${lbl}</span></div>`;
+          }).join('');
+        }
+
+        const breakdownList = document.getElementById('breakdown-list');
+        breakdownList.innerHTML = model.breakdown.map((item) => `
+          <div>
+            <div class="flex justify-between font-mono text-xs mb-1.5">
+              <span class="text-zinc-300">${item.label}</span>
+              <span class="text-white font-semibold">${item.share}%</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/[0.07] overflow-hidden">
+              <div class="h-full transition-all duration-300" style="width:${item.share}%; background:${item.color}"></div>
+            </div>
+          </div>
+        `).join('');
+
+        const insightsGrid = document.getElementById('insights-grid');
+        insightsGrid.innerHTML = model.insights.map((ins) => `
+          <div class="p-5 bg-obsidian border border-hairline">
+            <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500 block mb-2">${ins.tag}</span>
+            <p class="text-xs text-zinc-300 leading-relaxed">${ins.text}</p>
+          </div>
+        `).join('');
+      }
+
+      function selectModel(btn) {
+        activeModelKey = btn.dataset.model || 'TRAVEL';
+        document.querySelectorAll('.model-tab').forEach((b) => {
+          const isSelected = b === btn;
+          b.setAttribute('aria-selected', String(isSelected));
+          b.setAttribute('tabindex', isSelected ? '0' : '-1');
+          b.className = isSelected
+            ? 'model-tab active px-5 py-3 bg-white text-black font-semibold transition-colors cursor-pointer'
+            : 'model-tab px-5 py-3 bg-obsidianCard text-zinc-400 border border-hairline hover:border-white hover:text-white transition-colors cursor-pointer';
+        });
+        hideTooltip();
+        renderStudio();
+      }
+
+      function initStudioControls() {
+        const tabs = Array.from(document.querySelectorAll('.model-tab'));
+        tabs.forEach((btn, idx) => {
+          btn.addEventListener('click', () => selectModel(btn));
+          btn.addEventListener('keydown', (e) => {
+            let nextIdx = null;
+            if (e.key === 'ArrowRight') {
+              nextIdx = (idx + 1) % tabs.length;
+            } else if (e.key === 'ArrowLeft') {
+              nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            } else if (e.key === 'Home') {
+              nextIdx = 0;
+            } else if (e.key === 'End') {
+              nextIdx = tabs.length - 1;
+            }
+
+            if (nextIdx !== null) {
+              e.preventDefault();
+              tabs[nextIdx].focus();
+              selectModel(tabs[nextIdx]);
+            }
+          });
+        });
+
+        document.querySelectorAll('.region-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeRegionKey = btn.dataset.region || 'GLOBAL';
+            document.querySelectorAll('.region-btn').forEach((b) => {
+              const isSelected = b === btn;
+              b.className = isSelected
+                ? 'region-btn px-3 py-1.5 bg-white text-black font-semibold cursor-pointer'
+                : 'region-btn px-3 py-1.5 bg-white/[0.05] text-zinc-400 hover:text-white cursor-pointer';
+            });
+            hideTooltip();
+            renderStudio();
+          });
+        });
+      }
+
+      function initMobileNav() {
+        const toggle = document.getElementById('mobile-menu-toggle');
+        const drawer = document.getElementById('mobile-nav-drawer');
+        const icon = document.getElementById('mobile-menu-icon');
+        if (!toggle || !drawer || !icon) {
+          return;
+        }
+
+        const closeDrawer = () => {
+          drawer.classList.add('hidden');
+          toggle.setAttribute('aria-expanded', 'false');
+          icon.textContent = '☰';
+        };
+
+        toggle.addEventListener('click', () => {
+          const isOpen = !drawer.classList.contains('hidden');
+          if (isOpen) {
+            closeDrawer();
+          } else {
+            drawer.classList.remove('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+            icon.textContent = '×';
+          }
+        });
+
+        drawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', closeDrawer);
+        });
+      }
+
+      function initVideoToggle() {
+        const btn = document.getElementById('video-toggle');
+        const video = document.getElementById('hero-video');
+        const label = document.getElementById('video-label');
+        const dot = document.getElementById('video-dot');
+        if (!btn || !video || !label || !dot) {
+          return;
+        }
+
+        const sourceEl = video.querySelector('source');
+        const srcUrl = sourceEl ? (sourceEl.getAttribute('data-src') || sourceEl.getAttribute('src') || '').trim() : '';
+
+        if (!srcUrl) {
+          btn.classList.add('hidden');
+          return;
+        }
+
+        btn.classList.remove('hidden');
+        btn.classList.add('sm:inline-flex');
+
+        btn.addEventListener('click', () => {
+          if (!sourceEl.src && sourceEl.dataset.src) {
+            sourceEl.src = sourceEl.dataset.src;
+            video.load();
+          }
+          video.classList.remove('hidden');
+
+          if (video.paused) {
+            video.play().catch(() => {});
+            label.textContent = 'Pause Motion';
+            btn.setAttribute('aria-pressed', 'true');
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-cyanTelemetry';
+          } else {
+            video.pause();
+            label.textContent = 'Play Motion';
+            btn.setAttribute('aria-pressed', 'false');
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-500';
+          }
+        });
+      }
+
+      function initAccordions() {
+        document.querySelectorAll('.case-trigger').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            const row = trigger.closest('.case-row');
+            if (!row) {
+              return;
+            }
+            const isOpen = row.classList.toggle('open');
+            trigger.setAttribute('aria-expanded', String(isOpen));
+          });
+        });
+      }
+
+      function recalculateCapacity() {
+        const teamSlider = document.getElementById('slider-team');
+        const hoursSlider = document.getElementById('slider-hours');
+        const rateSlider = document.getElementById('slider-rate');
+        if (!teamSlider || !hoursSlider || !rateSlider) {
+          return;
+        }
+
+        const team = Number(teamSlider.value);
+        const hoursPerWeek = Number(hoursSlider.value);
+        const rate = Number(rateSlider.value);
+
+        const hoursReclaimed = team * hoursPerWeek * 48;
+        const workdays = Math.round(hoursReclaimed / 8);
+        const illustrativeValue = hoursReclaimed * rate;
+
+        document.getElementById('val-team').textContent = `${team} Staff`;
+        document.getElementById('val-hours').textContent = `${hoursPerWeek} hrs`;
+        document.getElementById('val-rate').textContent = `$${rate}`;
+
+        document.getElementById('out-hours').textContent = `${hoursReclaimed.toLocaleString('en-US')} hrs`;
+        document.getElementById('out-days').textContent = `${workdays.toLocaleString('en-US')} days`;
+        document.getElementById('out-value').textContent = `$${illustrativeValue.toLocaleString('en-US')}`;
+        document.getElementById('cap-total-pill').textContent = `Illustrative Capacity Value: $${illustrativeValue.toLocaleString('en-US')}`;
+      }
+
+      function initCapacityCalculator() {
+        ['slider-team', 'slider-hours', 'slider-rate'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', recalculateCapacity);
+          }
+        });
+        recalculateCapacity();
+      }
+
+      function initReveal() {
+        const els = document.querySelectorAll('.reveal');
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('visible'));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        els.forEach((el) => observer.observe(el));
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      function initForm() {
+        const form = document.getElementById('brief-form');
+        const status = document.getElementById('brief-status');
+        if (!form || !status) {
+          return;
+        }
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = form.name.value.trim();
+          const email = form.email.value.trim();
+          const scope = form.scope.value.trim();
+
+          if (!name || !scope) {
+            status.className = 'font-mono text-xs text-red-400';
+            status.textContent = 'Please enter your name and project scope.';
+            return;
+          }
+
+          if (!isValidEmail(email)) {
+            status.className = 'font-mono text-xs text-red-400';
+            status.textContent = 'Please enter a valid email address.';
+            form.email.focus();
+            return;
+          }
+
+          const endpoint = (form.dataset.endpoint || '').trim();
+          if (endpoint) {
+            try {
+              const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ name, email, scope })
+              });
+              if (!res.ok) {
+                throw new Error('Request failed');
+              }
+              status.className = 'font-mono text-xs text-emeraldTelemetry';
+              status.textContent = 'Brief submitted.';
+              form.reset();
+              return;
+            } catch (_) {
+              status.className = 'font-mono text-xs text-amber-400';
+              status.textContent = 'Submission endpoint failed. Check form configuration.';
+              return;
+            }
+          }
+
+          const recipient = (form.dataset.contactEmail || '').trim();
+          if (recipient && isValidEmail(recipient)) {
+            const subject = encodeURIComponent(`Analytics Brief from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nScope:\n${scope}`);
+            window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+            status.className = 'font-mono text-xs text-cyanTelemetry';
+            status.textContent = `Opened email draft to ${recipient}.`;
+          } else {
+            status.className = 'font-mono text-xs text-amber-400';
+            status.textContent = 'Set data-contact-email or data-endpoint on #brief-form before publishing.';
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initMobileNav();
+        initVideoToggle();
+        initStudioControls();
+        initAccordions();
+        initCapacityCalculator();
+        initReveal();
+        initForm();
+        renderStudio();
+      });
+    })();
+  </script>
+</body>
+</html>
