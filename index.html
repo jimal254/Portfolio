@@ -3,9 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jimmy Maina (Data Analytics and BI Architecture)</title>
-  <meta name="description" content="Jimmy Maina: Data Analyst and BI Consultant building Power BI models, automated SQL pipelines, and executive reporting.">
+  <title>Jimmy Maina | Data Analyst and BI Consultant</title>
+  <meta name="description" content="Jimmy Maina, Data Analyst and BI Consultant in Nairobi. Power BI models, SQL pipelines, and Python reporting automation.">
   <meta name="theme-color" content="#000000">
+
+  <!-- Open Graph and Twitter Metadata -->
+  <meta property="og:title" content="Jimmy Maina | Data Analyst and BI Consultant">
+  <meta property="og:description" content="Power BI, SQL, and Python reporting.">
+  <meta property="og:image" content="https://jimal254.github.io/Portfolio/og.png">
+  <meta property="og:url" content="https://jimal254.github.io/Portfolio/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Inline Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='14' font-weight='700'%3EJM%3C/text%3E%3C/svg%3E">
 
   <!-- Editorial and Technical Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,7 +183,7 @@
     <div class="absolute inset-0 z-0 bg-obsidian">
       <img
         src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2400&q=85"
-        alt="Architectural glass facade representing structured systems and clarity"
+        alt=""
         class="w-full h-full object-cover object-center opacity-45 scale-[1.01]"
       >
       <video
@@ -378,10 +388,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]" role="group" aria-label="Operating Region">
-            <button type="button" data-region="GLOBAL" class="region-btn px-3 py-1.5 bg-white text-black font-semibold cursor-pointer">All Regions</button>
-            <button type="button" data-region="EAST_AFRICA" class="region-btn px-3 py-1.5 bg-white/[0.05] text-zinc-400 hover:text-white cursor-pointer">East Africa</button>
-            <button type="button" data-region="EUROPE" class="region-btn px-3 py-1.5 bg-white/[0.05] text-zinc-400 hover:text-white cursor-pointer">Europe</button>
-            <button type="button" data-region="NORTH_AMERICA" class="region-btn px-3 py-1.5 bg-white/[0.05] text-zinc-400 hover:text-white cursor-pointer">North America</button>
+            <button type="button" data-region="GLOBAL" aria-pressed="true" class="region-btn px-3 py-1.5 bg-white text-black font-semibold cursor-pointer">All Regions</button>
+            <button type="button" data-region="EAST_AFRICA" aria-pressed="false" class="region-btn px-3 py-1.5 bg-white/[0.05] text-zinc-400 hover:text-white cursor-pointer">East Africa</button>
+            <button type="button" data-region="EUROPE" aria-pressed="false" class="region-btn px-3 py-1.5 bg-white/[0.05] text-zinc-400 hover:text-white cursor-pointer">Europe</button>
+            <button type="button" data-region="NORTH_AMERICA" aria-pressed="false" class="region-btn px-3 py-1.5 bg-white/[0.05] text-zinc-400 hover:text-white cursor-pointer">North America</button>
           </div>
         </div>
 
@@ -516,7 +526,7 @@
               </span>
             </div>
           </button>
-          <div class="case-drawer">
+          <div class="case-drawer" inert>
             <div class="case-inner pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 text-sm text-zinc-300">
               <div class="lg:col-span-8 space-y-4">
                 <p class="leading-relaxed">
@@ -550,7 +560,7 @@
               </span>
             </div>
           </button>
-          <div class="case-drawer">
+          <div class="case-drawer" inert>
             <div class="case-inner pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 text-sm text-zinc-300">
               <div class="lg:col-span-8 space-y-4">
                 <p class="leading-relaxed">
@@ -584,7 +594,7 @@
               </span>
             </div>
           </button>
-          <div class="case-drawer">
+          <div class="case-drawer" inert>
             <div class="case-inner pb-8 grid grid-cols-1 lg:grid-cols-12 gap-8 text-sm text-zinc-300">
               <div class="lg:col-span-8 space-y-4">
                 <p class="leading-relaxed">
@@ -712,7 +722,7 @@
         </div>
 
         <div class="lg:col-span-6">
-          <!-- Configure data-contact-email with a verified inbox address and/or data-endpoint with a Formspree/Web3Forms URL -->
+          <!-- Set data-endpoint="https://formspree.io/f/<YOUR_FORM_ID>" after creating your Formspree form -->
           <form
             id="brief-form"
             data-contact-email=""
@@ -979,7 +989,7 @@
 
         const kpiLabels = {
           TRAVEL:   ['Sample Gross Bookings', 'Sample Fulfilled Rate', 'Sample Avg Booking Value', 'Sample Visual Load Time'],
-          RESEARCH: ['Sample Completion Rate', 'Sample Check Rate', 'Sample Active Streams', 'Sample Visual Load Time'],
+          RESEARCH: ['Sample Completion Rate', 'Sample Completeness Rate', 'Sample Active Streams', 'Sample Visual Load Time'],
           FINANCE:  ['Sample Budget Adherence', 'Sample Ledger Tie-Out', 'Sample Close Cycle', 'Sample Visual Load Time']
         }[activeModelKey];
 
@@ -1144,6 +1154,7 @@
             activeRegionKey = btn.dataset.region || 'GLOBAL';
             document.querySelectorAll('.region-btn').forEach((b) => {
               const isSelected = b === btn;
+              b.setAttribute('aria-pressed', String(isSelected));
               b.className = isSelected
                 ? 'region-btn px-3 py-1.5 bg-white text-black font-semibold cursor-pointer'
                 : 'region-btn px-3 py-1.5 bg-white/[0.05] text-zinc-400 hover:text-white cursor-pointer';
@@ -1201,7 +1212,6 @@
           return;
         }
 
-        btn.classList.remove('hidden');
         btn.classList.add('sm:inline-flex');
 
         btn.addEventListener('click', () => {
@@ -1227,13 +1237,21 @@
 
       function initAccordions() {
         document.querySelectorAll('.case-trigger').forEach((trigger) => {
+          const row = trigger.closest('.case-row');
+          const drawer = row ? row.querySelector('.case-drawer') : null;
+          if (drawer) {
+            drawer.inert = !row.classList.contains('open');
+          }
+
           trigger.addEventListener('click', () => {
-            const row = trigger.closest('.case-row');
             if (!row) {
               return;
             }
             const isOpen = row.classList.toggle('open');
             trigger.setAttribute('aria-expanded', String(isOpen));
+            if (drawer) {
+              drawer.inert = !isOpen;
+            }
           });
         });
       }
@@ -1342,7 +1360,7 @@
               return;
             } catch (_) {
               status.className = 'font-mono text-xs text-amber-400';
-              status.textContent = 'Submission endpoint failed. Check form configuration.';
+              status.textContent = 'Could not send. Please reach me via LinkedIn.';
               return;
             }
           }
@@ -1356,7 +1374,7 @@
             status.textContent = `Opened email draft to ${recipient}.`;
           } else {
             status.className = 'font-mono text-xs text-amber-400';
-            status.textContent = 'Set data-contact-email or data-endpoint on #brief-form before publishing.';
+            status.textContent = 'Form delivery is not active yet. Please use GitHub or LinkedIn.';
           }
         });
       }
